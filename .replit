@@ -1,0 +1,33 @@
+modules = ["java-17"]
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Java RPC Server"
+
+[[workflows.workflow]]
+name = "Java RPC Server"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "/home/runner/.config/openjdk-17/bin/java -version && /home/runner/.config/openjdk-17/bin/javac *.java && /home/runner/.config/openjdk-17/bin/java Server"
+waitForPort = 8000
+
+[deployment]
+run = ["sh", "-c", "/home/runner/.config/openjdk-17/bin/java -version && /home/runner/.config/openjdk-17/bin/javac *.java && /home/runner/.config/openjdk-17/bin/java Server"]
+
+[nix]
+channel = "stable-24_05"
