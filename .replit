@@ -1,4 +1,4 @@
-modules = ["java-17", "java-graalvm22.3"]
+modules = ["java-17", "java-graalvm22.3", "nodejs-20"]
 [workflows]
 runButton = "Project"
 
