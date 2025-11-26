@@ -9,18 +9,19 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "BST Search Replace"
+args = "University Course System"
 
 [[workflows.workflow]]
-name = "BST Search Replace"
+name = "University Course System"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "javac Project2_SearchReplace.java && java Project2_SearchReplace"
+args = "npm run server & cd client && npm run dev"
+waitForPort = 5000
 
 [workflows.workflow.metadata]
-outputType = "console"
+outputType = "webview"
 
 [deployment]
 run = ["sh", "-c", "/home/runner/.config/openjdk-17/bin/java -version && /home/runner/.config/openjdk-17/bin/javac *.java && /home/runner/.config/openjdk-17/bin/java Server"]
@@ -30,3 +31,15 @@ channel = "stable-24_05"
 
 [agent]
 expertMode = true
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 36687
+externalPort = 3000
