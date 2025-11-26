@@ -1,4 +1,4 @@
-modules = ["java-17"]
+modules = ["java-17", "java-graalvm22.3"]
 [workflows]
 runButton = "Project"
 
@@ -9,25 +9,24 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Java RPC Server"
+args = "BST Search Replace"
 
 [[workflows.workflow]]
-name = "Java RPC Server"
+name = "BST Search Replace"
 author = "agent"
-
-[workflows.workflow.metadata]
-agentRequireRestartOnSave = false
-
-[[workflows.workflow.tasks]]
-task = "packager.installForAll"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "/home/runner/.config/openjdk-17/bin/java -version && /home/runner/.config/openjdk-17/bin/javac *.java && /home/runner/.config/openjdk-17/bin/java Server"
-waitForPort = 8000
+args = "javac Project2_SearchReplace.java && java Project2_SearchReplace"
+
+[workflows.workflow.metadata]
+outputType = "console"
 
 [deployment]
 run = ["sh", "-c", "/home/runner/.config/openjdk-17/bin/java -version && /home/runner/.config/openjdk-17/bin/javac *.java && /home/runner/.config/openjdk-17/bin/java Server"]
 
 [nix]
 channel = "stable-24_05"
+
+[agent]
+expertMode = true
